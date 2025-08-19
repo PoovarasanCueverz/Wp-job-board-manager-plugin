@@ -1,0 +1,19 @@
+<wpml-config>
+    <admin-texts>
+        <key name="onoff"> <!-- Replace with your actual option name -->
+            <key name="onoff"/>
+        </key>
+        <key name="checkinterval"> <!-- Replace with your actual option name -->
+            <key name="checkinterval"/>
+        </key>
+         <key name="emailsubject"> <!-- Replace with your actual option name -->
+            <key name="emailsubject"/>
+        </key>
+         <key name="emailcontent"> <!-- Replace with your actual option name -->
+            <key name="emailcontent"/>
+        </key>
+         <key name="ccemails"> <!-- Replace with your actual option name -->
+            <key name="ccemails"/>
+        </key>
+    </admin-texts>
+</wpml-config>

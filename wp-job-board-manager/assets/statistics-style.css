@@ -1,0 +1,109 @@
+.dash-statistics-box .dash-statistics-box-inr{ box-shadow: #ccc 0 5px 16px;padding: 18px 15px;}
+.dash-statistics-title h2{ color: #2271b1; font-weight: 700; font-size: 1.4rem; }
+.dash-statistics-title{ display: flex;justify-content: space-between;}
+.dash-statistics-title h6{ font-size: 2rem;font-weight: 700;color: #2271b1;}
+.dash-statistics-box table{width: 100%;font-weight: 500;}
+.dash-statistics-box table thead tr{ background: #2271b1;color: #fff;letter-spacing: 0.7px;}
+.dash-statistics-box table tbody td{border-bottom: 1px solid #ccc;}
+.dash-statistics-box table .btn, .job-board-btn{ background: #2271b1;color: #fff;letter-spacing: 0.7px; }
+.job-board-btn:hover{ text-decoration: none; color: #fff;}
+.text-right{ text-align: right; }
+.dash-statistics-box{ margin-bottom: 25px; }
+.dash-bottom-btn{ text-align: right;margin-top: 1rem;}
+.dash-bottom-btn .btn{ background: #3cd296;color: #fff;letter-spacing: 0.7px;padding: 7px 25px;font-size: 1.2rem;font-weight: 600;}
+
+.statistics-box{background-color:#14a0b4;color:#fff;padding:10px 13px;border-radius:6px; padding-bottom: 15px;}
+.statistics-box.candidate-location{background-color:#28a541}
+.statistics-box.candidate-category{background-color:#ffbe05}
+.statistics-box.candidate-desired-job{background-color:#dc3241}
+/* .statistics-box .statistics-box-inr{display:flex;justify-content:space-between} */
+.statistics-box.job-seeker-accounts { background-color: #3F51B5; }
+.statistics-box h3{font-size:1.3rem;color:#fff;letter-spacing:.7px;margin-bottom:0;margin-top:5px}
+.statistics-box h3 span{font-size:15px;display:block;letter-spacing:1px}
+.statistics-box h6{font-size:3rem;margin:0;line-height:1;font-weight:700}
+
+.report_table_top .toolbar select{ background-color: #2070b0; color: #fff;font-size: 16px;letter-spacing: 0.7px;min-height: 42px;width: 39%;border-color: #2271b1; }
+.report_table_top .export-btn .dt-buttons{ float: right; }
+.report_table_top .export-btn .dt-buttons button{ background: #2070b0; color: #fff; font-weight: 600; letter-spacing: 0.7px;padding: 10px 20px;}
+.report_table_top .search-row .dataTables_filter{ float: none;text-align: left; width: 65%;}
+.report_table_top .search-row{ padding-top: 1rem;}
+.report_table_top .search-wrapper{ position: relative; }
+.report_table_top .dataTables_filter label{ width: 100%; }
+.report_table_top .search-wrapper i{ position: absolute; right: -4px; width: 46px; height: 43px; background: #2070b0; text-align: center; line-height: 44px; color: #fff; top: 0; }
+
+.dataTables_wrapper .dataTable tbody tr:nth-child(even) {
+    background-color: transparent !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button{ width: 35px; height: 35px;padding: 0;line-height: 34px; }
+.dataTables_wrapper .dataTables_paginate .paginate_button.current, .dataTables_wrapper .dataTables_paginate .paginate_button:hover{ border-color: #2271b1; background-color: #2271b1;color: #fff !important;font-weight: 600;background-image: none;}
+.report_table_bottom{ margin-top: 15px; }
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled i{ cursor: not-allowed; }
+.dataTables_wrapper .report_table_length .dataTables_length{ float: right; margin-top: 1rem;}
+.dataTables_wrapper .report_table_length .dataTables_length select{ width: 50px;}
+table.statistics-report-table{ box-shadow: #ccc 0 5px 16px; padding: 11px 20px; margin-top: 20px; border-bottom: 0!important;}
+#statistics-dashboard .statistics-report-table thead tr th::before{content: none !important;}
+#statistics-dashboard .statistics-report-table thead tr th::after{content: none !important;}
+#statistics-dashboard .statistics-report-table thead tr th{white-space: nowrap;background-color: white;font-weight: 700;padding: 15px 15px;text-align: left;}
+#statistics-dashboard .statistics-report-table table tbody tr td{white-space: nowrap;text-align: left !important;}
+#statistics-dashboard  .dataTables_wrapper .dataTable tbody tr td{text-align: left !important;}
+#statistics-dashboard table.statistics-report-table{padding: 10px;}
+#statisticsReportTable{width: 100% !important;overflow: hidden;}
+#statisticsReportTable_wrapper .report_table_top .report_table_top_inr .toolbar select.form-control{width: 63% !important;text-align: left  !important;}
+#statisticsReportTable_wrapper .search-wrapper input{height: 43px;}
+
+/* Update a design 04.04.2025 */
+#statistics-dashboard a{
+    text-decoration: none !important;
+}
+#statistics-dashboard .dash-statistics-box table tbody td{
+   height: 70px;
+}
+#statistics-dashboard .dash-statistics-box .job-board-table-header th:first-child , #statistics-dashboard .dash-statistics-box .job-board-table-body td:first-child{
+    width: 60%;
+}
+#statistics-dashboard .dash-statistics-box .job-board-table-header th:nth-child(2), #statistics-dashboard .dash-statistics-box .job-board-table-body td:nth-child(2){
+    width: 20%;
+    text-align: center;
+}
+#statistics-dashboard .dash-statistics-box .job-board-table-header th:last-child, #statistics-dashboard .dash-statistics-box .job-board-table-body td:last-child{
+    white-space: nowrap;
+    text-align: center;
+}
+#statistics-dashboard #statisticsReportTable_wrapper #statisticsReportTable tr th:first-child , 
+#statistics-dashboard #statisticsReportTable_wrapper #statisticsReportTable tr th:last-child,
+#statistics-dashboard #statisticsReportTable_wrapper #statisticsReportTable tbody tr td:first-child,
+#statistics-dashboard #statisticsReportTable_wrapper #statisticsReportTable tbody tr td:last-child
+{
+    text-align: center !important;
+}
+
+#statisticsReportTable_wrapper .report_table_top .report_table_top_inr .dt-buttons button{
+    padding: 10px 40px;
+}
+#statisticsReportTable td{
+    white-space: nowrap;
+}
+#statisticsReportTable td ul{
+    float: left;
+    width: 100%;
+    text-align: left;
+}
+#statisticsReportTable td ul li {
+    width: 100%;
+    text-align: left;
+}
+.details_report_top.report_table_top .search-row{ padding-top: 0;}
+.details_report_top.report_table_top .search-row .dataTables_filter { width: 85%;}
+.dataTables_wrapper .details_report_top .report_table_length .dataTables_length{ float: left;}
+#statistics-dashboard .dash-statistics-box.dash-employers-box .job-board-table-header th:first-child, #statistics-dashboard .dash-statistics-box.dash-employers-box .job-board-table-body td:first-child{ width: 30%;}
+#statistics-dashboard .dash-statistics-box.dash-employers-box .job-board-table-header th:nth-child(2), #statistics-dashboard .dash-statistics-box.dash-employers-box .job-board-table-body td:nth-child(2){ width: 40%; text-align: left; }
+.report_table_length .dataTables_info{ margin-top: 1rem; margin-right: 2rem; float: right;}
+.report_table_top .report_table_length{ justify-content: right;display: flex;}
+.details_report_top .report_table_length .dataTables_info {margin-top: 0.5rem;margin-right: 0;float: right;}
+.report_table_top.details_report_top .report_table_length {display: inline;}
+.statistics-page-title h1 span{ font-size: 1.3rem; float: right; font-weight: 500; border-radius: 5px; letter-spacing: 0.7px; background: #2271b11a; padding: 5px 15px;}
+.job-seeker-accounts .toolbar .report_category_value{ display: none;}
+.root_stat_boxs{ display: flex; justify-content: space-between; margin-bottom: 1rem; }
+.root_stat_boxs .root_stat_box{ width: 19%; text-align: center; }
+.statistics-page-title h1 span i.fa-circle{ font-size: 4px; padding: 0 7px; position: relative; top: -4px;}
+.statistics-page-title h1 span i.fa-calendar-days{ color: #2271b1; padding-right: 4px;}

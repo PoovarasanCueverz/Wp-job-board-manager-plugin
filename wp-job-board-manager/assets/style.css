@@ -1,0 +1,21 @@
+/* Global styles for WP Job Board Manager plugin */
+.form_element_container{
+    max-width: 600px;
+    margin: 20px 0;
+}
+.form_element_container label{
+    display: block;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+.form_element_container select, .form_element_container input[type="text"]{
+    height: 40px;
+    width: 100%;
+    max-width: unset !important;
+}
+.ccemails_container textarea{
+    width: 100%;
+    min-height: 150px;
+    max-width: unset !important;
+    
+}

@@ -1,0 +1,269 @@
+/* Dashboard Box Styles */
+.dash-statistics-box .dash-statistics-box-inr { 
+    box-shadow: #ccc 0 5px 16px;
+    padding: 18px 15px;
+}
+.dash-statistics-title h2 { 
+    color: #2271b1; 
+    font-weight: 700; 
+    font-size: 1.4rem; 
+}
+.dash-statistics-title { 
+    display: flex;
+    justify-content: space-between;
+}
+.dash-statistics-title h6 { 
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2271b1;
+}
+.dash-statistics-box table {
+    width: 100%;
+    font-weight: 500;
+}
+.dash-statistics-box table thead tr { 
+    background: #2271b1;
+    color: #fff;
+    letter-spacing: 0.7px;
+}
+.dash-statistics-box table tbody td {
+    border-bottom: 1px solid #ccc;
+}
+.dash-statistics-box table .btn { 
+    background: #2271b1;
+    color: #fff;
+    letter-spacing: 0.7px; 
+}
+.text-right { 
+    text-align: right; 
+}
+.dash-statistics-box { 
+    margin-bottom: 25px; 
+}
+.dash-bottom-btn { 
+    text-align: right;
+    margin-top: 1rem;
+}
+.dash-bottom-btn .btn { 
+    background: #3cd296;
+    color: #fff;
+    letter-spacing: 0.7px;
+    padding: 7px 25px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Statistics Box Colors */
+.statistics-box {
+    background-color:#14a0b4;
+    color:#fff;
+    padding:10px 13px;
+    border-radius:6px;
+    padding-bottom: 15px;
+}
+.statistics-box.jobs-filled {
+    background-color:#28a541
+}
+.statistics-box.new-jobs {
+    background-color:#ffbe05
+}
+.statistics-box.employers {
+    background-color:#dc3241
+}
+/* .statistics-box .statistics-box-inr {
+    display:flex;
+    justify-content:space-between
+} */
+.statistics-box h3 {
+    font-size:1.3rem;
+    color:#fff;
+    letter-spacing:.7px;
+    margin-bottom:0;
+    margin-top:5px
+}
+.statistics-box h3 span {
+    font-size:15px;
+    display:block;
+    letter-spacing:1px
+}
+.statistics-box h6 {
+    font-size:3rem;
+    margin:0;
+    line-height:1;
+    font-weight:700
+}
+
+/* Table Controls */
+.report_table_top .toolbar select { 
+    background-color: #2070b0; 
+    color: #fff;
+    font-size: 16px;
+    letter-spacing: 0.7px;
+    min-height: 42px;
+    width: 39%;
+    border-color: #2271b1; 
+}
+.report_table_top .export-btn .dt-buttons { 
+    float: right; 
+}
+.report_table_top .export-btn .dt-buttons button { 
+    background: #2070b0; 
+    color: #fff; 
+    font-weight: 600; 
+    letter-spacing: 0.7px;
+}
+.report_table_top .search-row .dataTables_filter { 
+    float: none;
+    text-align: left; 
+    width: 65%;
+}
+.report_table_top .search-row { 
+    padding-top: 1rem;
+}
+.report_table_top .search-wrapper { 
+    position: relative; 
+}
+.report_table_top .dataTables_filter label { 
+    width: 100%; 
+}
+.report_table_top .search-wrapper i { 
+    position: absolute; 
+    right: -4px; 
+    width: 46px; 
+    height: 43px; 
+    background: #2070b0; 
+    text-align: center; 
+    line-height: 44px; 
+    color: #fff; 
+    top: 0; 
+}
+
+/* Table Styling */
+.dataTables_wrapper .dataTable tbody tr:nth-child(even) {
+    background-color: transparent !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button { 
+    width: 35px; 
+    height: 35px;
+    padding: 0;
+    line-height: 34px; 
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.current, 
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover { 
+    border-color: #2271b1; 
+    background-color: #2271b1;
+    color: #fff !important;
+    font-weight: 600;
+    background-image: none;
+}
+.report_table_bottom { 
+    margin-top: 15px; 
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled i { 
+    cursor: not-allowed; 
+}
+.dataTables_wrapper .report_table_length .dataTables_length { 
+    float: right; 
+    margin-top: 1rem;
+}
+.dataTables_wrapper .report_table_length .dataTables_length select { 
+    width: 50px;
+}
+
+/* Table Container */
+table.job-reports-table { 
+    box-shadow: #ccc 0 5px 16px; 
+    padding: 11px 20px; 
+    margin-top: 20px; 
+    border-bottom: 0!important;
+}
+
+/* Table Header Styling */
+#job-reports-dashboard .job-reports-table thead tr th::before {
+    content: none !important;
+}
+#job-reports-dashboard .job-reports-table thead tr th::after {
+    content: none !important;
+}
+#job-reports-dashboard .job-reports-table thead tr th {
+    white-space: nowrap;
+    background-color: white;
+    font-weight: 700;
+    padding: 15px 15px;
+    text-align: left;
+}
+#job-reports-dashboard .job-reports-table table tbody tr td {
+    white-space: nowrap;
+    text-align: left !important;
+}
+#job-reports-dashboard  .dataTables_wrapper .dataTable tbody tr td {
+    text-align: left !important;
+}
+#job-reports-dashboard table.job-reports-table {
+    padding: 10px;
+}
+#jobReportsTable {
+    width: 100% !important;
+    overflow: hidden;
+}
+#jobReportsTable_wrapper .report_table_top .report_table_top_inr .toolbar select.form-control {
+    width: 63% !important;
+    text-align: left  !important;
+}
+#jobReportsTable_wrapper .search-wrapper input {
+    height: 43px;
+}
+
+/* Update a css 04.04.2025 */
+#job-reports-dashboard a{
+    text-decoration: none !important;
+}
+#job-reports-dashboard .dash-statistics-box .dash-statistics-box-inr table thead tr th{
+    white-space: nowrap;
+}
+
+#job-reports-dashboard .dash-statistics-box .dash-statistics-box-inr table tbody tr td:last-child , #job-reports-dashboard .dash-statistics-box .dash-statistics-box-inr table tbody tr td:first-child{
+    white-space: nowrap;
+}
+#job-reports-dashboard .dash-statistics-box .dash-statistics-box-inr table tbody tr td:nth-child(2), #job-reports-dashboard .dash-statistics-box .dash-statistics-box-inr table tbody tr td:nth-child(3)
+{
+    overflow: hidden; 
+}
+#job-reports-dashboard .dash-statistics-box .dash-statistics-box-inr table tbody tr td{
+    height: 60px;
+}
+.dash-statistics-title h2{
+    padding-bottom: 10px;
+}
+#job-reports-dashboard #jobReportsTable_wrapper .report_table_top .report_table_top_inr .form-control{
+    max-width: 33rem;
+}
+.date-filter-container{padding-top: 20px;margin-bottom: 0px;}
+.date-filter-container select#date_range_preset, #custom_date_fields #start_date, #custom_date_fields #end_date, .dataTables_length select {
+    height: 43px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    padding: 5px 16px;
+    background-color: transparent;
+    color: inherit;
+    margin-left: 3px;
+    width: 100% !important;
+}
+.date-filter-container label{
+    font-size: 14px;
+    font-weight: 600;
+    padding-bottom: 5px;
+    color: black;
+}
+.date-filter-container form button, .date-filter-container form .button{padding: 6px 34px;margin-top: 24px;}
+.report_table_top .export-btn .dt-buttons button{padding: 10px 40px;}
+.dataTables_wrapper .dataTables_length select{
+    margin-right: 5px;
+}
+
+#job-reports-dashboard .dash-statistics-box .dash-statistics-box-inr table tbody tr td, #job-reports-dashboard .dash-statistics-box .dash-statistics-box-inr table th{
+  font-size: 14px !important;
+}
+#job-reports-dashboard .dash-statistics-box .dash-statistics-box-inr table tbody tr td:nth-child(3){
+    width: 40%;
+}
