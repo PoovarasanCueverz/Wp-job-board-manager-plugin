@@ -54,6 +54,9 @@ require_once plugin_dir_path(__FILE__) . 'config.php';
 require_once plugin_dir_path(__FILE__) . 'last-login.php';
 require_once plugin_dir_path(__FILE__) . 'includes/statistics-dashboard.php';
 require_once plugin_dir_path(__FILE__) . 'includes/job-reports-dashboard.php';
+require_once plugin_dir_path(__FILE__) . 'includes/export-logs-functions.php';
+require_once plugin_dir_path(__FILE__) . 'includes/activity-logs-dashboard.php';
+require_once plugin_dir_path(__FILE__) . 'includes/ajax-export-handler.php';
 
 
 class WP_Job_Board_Manager
@@ -75,49 +78,35 @@ class WP_Job_Board_Manager
 
 
         add_action('init', array($this, 'init'));
-
-
-
+        
         //Function to check plugin dependencies
 
 
 
         add_action('admin_init', array($this, 'check_dependencies'));
-
-
-
+        
         //Plugin Activation hooks
 
 
 
         register_activation_hook(__FILE__, array($this, 'plugin_activation'));
-
-
-
+        
         //Plugin Deactivation hooks
 
 
 
         register_deactivation_hook(__FILE__, array($this, 'plugin_deactivation'));
-
-
-
+        
         //Function to add Admin menu
 
 
 
         add_action('admin_menu', array($this, 'add_admin_menu'));
-
-
-
-        //Function to add Admin enqueue scripts and 
-
-
-
+        
+        //Function to add Admin enqueue scripts
         add_action('admin_enqueue_scripts', array($this, 'enqueue_styles'));
-
-
-
+        
+        // Existing AJAX handlers
         add_action('wp_ajax_send_job_remainder_mail', array($this, 'send_job_remainder_mail'));
 
 
@@ -133,6 +122,44 @@ class WP_Job_Board_Manager
 
 
         add_action('wp_ajax_nopriv_send_subscriber_email_notification', array($this, 'send_subscriber_email_notification'));
+        
+        // NEW: Export logging AJAX handlers
+        add_action('wp_ajax_log_export_activity', array($this, 'handle_export_log'));
+        add_action('wp_ajax_nopriv_log_export_activity', array($this, 'handle_export_log'));
+    }
+
+    public function handle_export_log() {
+        // Verify nonce for security
+        if (!wp_verify_nonce($_POST['nonce'], 'export_log_nonce')) {
+            wp_send_json_error('Security check failed');
+            return;
+        }
+        
+        // Check user permissions
+        if (!current_user_can('edit_posts')) {
+            wp_send_json_error('Insufficient permissions');
+            return;
+        }
+        
+        // Get parameters
+        $export_type = sanitize_text_field($_POST['export_type']);
+        $report_type = sanitize_text_field($_POST['report_type']);
+        $date_range = isset($_POST['date_range']) ? sanitize_text_field($_POST['date_range']) : null;
+        
+        // Validate export type
+        if (!in_array($export_type, array('PDF', 'Excel'))) {
+            wp_send_json_error('Invalid export type');
+            return;
+        }
+        
+        // Log the export activity
+        $result = wp_job_board_log_export($export_type, $report_type, $date_range);
+        
+        if ($result) {
+            wp_send_json_success('Export activity logged successfully');
+        } else {
+            wp_send_json_error('Failed to log export activity');
+        }
     }
 
 
@@ -184,6 +211,9 @@ class WP_Job_Board_Manager
         $this->create_database_table_records_of_notification();
 
 
+        $this->create_export_logs_table();
+
+
 
         add_option('selected_language', '');
 
@@ -203,6 +233,11 @@ class WP_Job_Board_Manager
 
             wp_schedule_event(time(), 'my_custom_interval', 'mail_cron_event');
         }
+    }
+
+
+    public function create_export_logs_table() {
+        WP_Job_Board_Export_Logs::get_instance()->create_export_logs_table();
     }
 
 
@@ -456,7 +491,15 @@ class WP_Job_Board_Manager
             'edit_posts', 
             'job-reports-dashboard', 
             'wp_job_board_reports_dashboard_page'
-    );
+        );
+        add_submenu_page(
+            'wp-job-board-manager', 
+            __('Activity Logs', 'job-board-manager'), 
+            __('Activity Logs', 'job-board-manager'), 
+            'manage_options', 
+            'activity-logs-dashboard', 
+            'wp_job_board_activity_logs_dashboard_page'
+        );
     }
 
 
@@ -528,17 +571,16 @@ class WP_Job_Board_Manager
 
 
 
-     public function enqueue_styles() {
+    public function enqueue_styles() {
         $screen = get_current_screen();
         
-        // Check if we're on any of the statistics pages
+        // Check if we're on any of the relevant pages
         $is_statistics_page = strpos($screen->id, 'statistics-dashboard') !== false;
         $is_job_board_page = strpos($screen->id, 'job-board-manager') !== false;
-        $is_job_reports_page = strpos($screen->id, 'job-reports-dashboard') !== false; // New check
-    
-        if ($is_statistics_page || $is_job_board_page || $is_job_reports_page) {
-            // Localize script for AJAX
-            wp_localize_script('wp_job_board_manager', 'jobboard_ajax_url', array('ajaxurl' => admin_url('admin-ajax.php')));
+        $is_job_reports_page = strpos($screen->id, 'job-reports-dashboard') !== false;
+        $is_activity_logs_page = strpos($screen->id, 'activity-logs-dashboard') !== false;
+
+        if ($is_statistics_page || $is_job_board_page || $is_job_reports_page || $is_activity_logs_page) {
             
             // Enqueue jQuery (only once)
             wp_enqueue_script('wp-jb-jquery', 'https://code.jquery.com/jquery-3.6.0.min.js', [], null, true);
@@ -561,6 +603,7 @@ class WP_Job_Board_Manager
             wp_enqueue_script('wp-jb-pdfmake', 'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js', [], null, true);
             wp_enqueue_script('wp-jb-vfs_fonts', 'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js', ['wp-jb-pdfmake'], null, true);
             wp_enqueue_script('wp-jb-buttons-html5', 'https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js', ['wp-jb-datatables-buttons-js'], null, true);
+            wp_enqueue_script('wp-jb-buttons-print', 'https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js', ['wp-jb-datatables-buttons-js'], null, true);
             
             // Font Awesome
             wp_enqueue_style('wp-jb-font-awesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css');
@@ -568,23 +611,48 @@ class WP_Job_Board_Manager
             // Custom styles
             wp_enqueue_style('subscriber-email-manager-styles', plugin_dir_url(__FILE__) . 'assets/style.css');
             wp_enqueue_style('wp-jb-statistics-styles', plugin_dir_url(__FILE__) . 'assets/statistics-style.css');
+            wp_enqueue_style('wp-jb-job-reports-styles', plugin_dir_url(__FILE__) . 'assets/job-reports-style.css');
+            
+            // CRITICAL: Enqueue export logger script FIRST with proper dependencies
+            wp_enqueue_script('wp-jb-export-logger', plugin_dir_url(__FILE__) . 'assets/js/export-logger.js', 
+                array('wp-jb-jquery'), '1.0.1', true);
+            
+            // CRITICAL: Localize script for AJAX - THIS MUST COME AFTER ENQUEUE
+            wp_localize_script('wp-jb-export-logger', 'exportLogger', array(
+                'ajax_url' => admin_url('admin-ajax.php'),
+                'nonce' => wp_create_nonce('export_log_nonce')
+            ));
             
             // Custom scripts
             wp_enqueue_script('wp_job_board_manager', plugin_dir_url(__FILE__) . 'assets/js/clipboard.min.js', array('jquery'));
-            wp_enqueue_script('wp-jb-statistics-script', plugin_dir_url(__FILE__) . 'assets/js/statistics-script.js', 
-                array('wp-jb-datatables-js', 'wp-jb-datatables-responsive-js', 'wp-jb-datatables-buttons-js'), 
-                '1.0', 
-                true
-            );
-            wp_enqueue_style('wp-jb-job-reports-styles', plugin_dir_url(__FILE__) . 'assets/job-reports-style.css');
-            // NEW IMPLEMENTATION: Add job reports specific assets
+            
+            
+            // Job reports specific assets
             if ($is_job_reports_page) {
                 wp_enqueue_script('wp-jb-job-reports-script', plugin_dir_url(__FILE__) . 'assets/js/job-reports-script.js', 
+                    array('wp-jb-datatables-js', 'wp-jb-datatables-responsive-js', 'wp-jb-datatables-buttons-js', 'wp-jb-export-logger'), 
+                    '1.0.1', 
+                    true
+                );
+            }
+            // Statistics specific assets
+            if ($is_statistics_page) {
+                wp_enqueue_script('wp-jb-statistics-script', plugin_dir_url(__FILE__) . 'assets/js/statistics-script.js', 
+                    array('wp-jb-datatables-js', 'wp-jb-datatables-responsive-js', 'wp-jb-datatables-buttons-js', 'wp-jb-export-logger'), 
+                    '1.0.1', 
+                    true
+                );
+            }
+            // Activity logs specific assets
+            if ($is_activity_logs_page) {
+                wp_enqueue_script('wp-jb-activity-logs-script', plugin_dir_url(__FILE__) . 'assets/js/activity-logs-script.js', 
                     array('wp-jb-datatables-js', 'wp-jb-datatables-responsive-js', 'wp-jb-datatables-buttons-js'), 
                     '1.0', 
                     true
                 );
             }
+            
+            
         }
     }
 

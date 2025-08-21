@@ -1,11 +1,27 @@
 jQuery(document).ready(function($) {
+    // Helper functions to get data for export logging
+    function getStatisticsDateRangeText() {
+        const fromDate = $('#start_date').val();
+        const toDate = $('#end_date').val();
+        const preset = $('#date_range_preset').find('option:selected').text();
+        
+        if (fromDate && toDate) {
+            return `${fromDate} to ${toDate}`;
+        } else if (preset && preset.trim().toLowerCase() !== 'select') {
+            return preset;
+        }
+        return null;
+    }
+
+    function getStatisticsReportTitle() {
+        return $('#report_title').val() || 'Statistics Report';
+    }
+
     // Initialize DataTables for all relevant tables
     function initializeDataTables() {
-        // Check if we're on a detailed employer report page
         if ($('#jobDetailsTable').length) {
             initializeJobDetailsTable();
         } 
-        // Check if we're on a statistics report page
         else if ($('#statisticsReportTable').length) {
             initializeStatisticsReportTable();
         }
@@ -27,7 +43,7 @@ jQuery(document).ready(function($) {
                     orientation: 'portrait',
                     pageSize: 'A4',
                     filename: function () {
-                        const reportTitle = $('#report_title').val() || 'Job Details Report';
+                        const reportTitle = getStatisticsReportTitle();
                         let parts = [reportTitle];                
                         return parts.join('_').replace(/\s+/g, '_');
                     },
@@ -39,8 +55,18 @@ jQuery(document).ready(function($) {
                         }
                     },
                     customize: function (doc) {
-                        const reportTitle = $('#report_title').val() || 'Job Details Report';
-                
+                        // Log export activity 
+                        if (typeof exportLogger !== 'undefined') {
+                            $.post(exportLogger.ajax_url, {
+                                action: 'log_export_activity',
+                                export_type: 'PDF',
+                                report_type: getStatisticsReportTitle(),
+                                date_range: getStatisticsDateRangeText(),
+                                nonce: exportLogger.nonce
+                            });
+                        }
+
+                        const reportTitle = getStatisticsReportTitle();
                         let fullTitle = reportTitle;
                 
                         // Add title to top of PDF
@@ -67,7 +93,7 @@ jQuery(document).ready(function($) {
                     text: 'Export to Excel',
                     title: '', 
                     filename: function () {
-                        const reportTitle = $('#report_title').val() || 'Job Details Reportd';
+                        const reportTitle = getStatisticsReportTitle();
                         let parts = [reportTitle];
                         return parts.join('_').replace(/\s+/g, '_');
                     },
@@ -79,7 +105,18 @@ jQuery(document).ready(function($) {
                         }
                     },
                     customize: function (xlsx) {
-                        const reportTitle = $('#report_title').val() || 'Job Details Report';
+                        // Log export activity FIRST
+                        if (typeof exportLogger !== 'undefined') {
+                            $.post(exportLogger.ajax_url, {
+                                action: 'log_export_activity',
+                                export_type: 'Excel',
+                                report_type: getStatisticsReportTitle(),
+                                date_range: getStatisticsDateRangeText(),
+                                nonce: exportLogger.nonce
+                            });
+                        }
+
+                        const reportTitle = getStatisticsReportTitle();
                         const fullTitle = reportTitle;
                     
                         const sheet = xlsx.xl.worksheets['sheet1.xml'];
@@ -168,7 +205,7 @@ jQuery(document).ready(function($) {
                     orientation: 'portrait',
                     pageSize: 'A4',
                     filename: function () {
-                        const reportTitle = $('#report_title').val() || 'Statistics Report';
+                        const reportTitle = getStatisticsReportTitle();
                         const fromDate = $('#start_date').val();
                         const toDate = $('#end_date').val();
                         const preset = $('#date_range_preset').find('option:selected').text();
@@ -189,7 +226,18 @@ jQuery(document).ready(function($) {
                         }
                     },
                     customize: function (doc) {
-                        const reportTitle = $('#report_title').val() || 'Statistics Report';
+                        // Log export activity FIRST
+                        if (typeof exportLogger !== 'undefined') {
+                            $.post(exportLogger.ajax_url, {
+                                action: 'log_export_activity',
+                                export_type: 'PDF',
+                                report_type: getStatisticsReportTitle(),
+                                date_range: getStatisticsDateRangeText(),
+                                nonce: exportLogger.nonce
+                            });
+                        }
+
+                        const reportTitle = getStatisticsReportTitle();
                         const selectedValue = $('.report_category_value').val();
                         const selectedText = $('.report_category_value option:selected').text().trim();
                         const fromDate = $('#start_date').val();
@@ -235,7 +283,7 @@ jQuery(document).ready(function($) {
                     text: 'Export to Excel',
                     title: '', 
                     filename: function () {
-                        const reportTitle = $('#report_title').val() || 'Statistics Report';
+                        const reportTitle = getStatisticsReportTitle();
                         const fromDate = $('#start_date').val();
                         const toDate = $('#end_date').val();
                         const preset = $('#date_range_preset').find('option:selected').text();
@@ -255,7 +303,18 @@ jQuery(document).ready(function($) {
                         }
                     },
                     customize: function (xlsx) {
-                        const reportTitle = $('#report_title').val() || 'Statistics Report';
+                        // Log export activity FIRST
+                        if (typeof exportLogger !== 'undefined') {
+                            $.post(exportLogger.ajax_url, {
+                                action: 'log_export_activity',
+                                export_type: 'Excel',
+                                report_type: getStatisticsReportTitle(),
+                                date_range: getStatisticsDateRangeText(),
+                                nonce: exportLogger.nonce
+                            });
+                        }
+
+                        const reportTitle = getStatisticsReportTitle();
                         const selectedValue = $('.report_category_value').val();
                         const selectedText = $('.report_category_value option:selected').text().trim();
                         const fromDate = $('#start_date').val();
@@ -356,7 +415,7 @@ jQuery(document).ready(function($) {
         }
     });
         
-        // Only add filter dropdown if we have more than one column
+        
     if (statisticsReportTable.columns().count() > 1) {
         const columnToFilter = (dropdownRow === 2) ? 2 : 1;
         var label = typeof dropdownTitle !== 'undefined' ? dropdownTitle : 'All Categories';

@@ -1,4 +1,22 @@
 jQuery(document).ready(function($) {
+    function getDateRangeText() {
+        const fromDate = $('#start_date').val();
+        const toDate = $('#end_date').val();
+        const preset = $('#date_range_preset').find('option:selected').text();
+        
+        if (fromDate && toDate) {
+            return `${fromDate} to ${toDate}`;
+        } else if (preset && preset.trim().toLowerCase() !== 'select') {
+            return preset;
+        }
+        return null;
+    }
+
+    // Helper function to get report title
+    function getReportTitle() {
+        return $('#report_title').val() || 'Job Report';
+    }
+
     // Initialize DataTable with proper configuration
     var jobReportsTable = $("#jobReportsTable").DataTable({
         responsive: true,
@@ -14,11 +32,11 @@ jQuery(document).ready(function($) {
             {
                 extend: 'pdfHtml5',
                 text: 'Export to PDF',
-                title: '', // Leave blank because we're customizing the title manually
+                title: '', 
                 orientation: 'portrait',
                 pageSize: 'A4',
                 filename: function () {
-                    const reportTitle = $('#report_title').val() || 'Job Report';
+                    const reportTitle = getReportTitle();
                     const fromDate = $('#start_date').val();
                     const toDate = $('#end_date').val();
                     const preset = $('#date_range_preset').find('option:selected').text();
@@ -30,7 +48,7 @@ jQuery(document).ready(function($) {
                         parts.push(preset.replace(/\s+/g, '_'));
                     }
             
-                    return parts.join('_').replace(/\s+/g, '_'); // Use underscores for file naming
+                    return parts.join('_').replace(/\s+/g, '_'); 
                 },
                 exportOptions: {
                     columns: ':visible',
@@ -40,7 +58,18 @@ jQuery(document).ready(function($) {
                     }
                 },
                 customize: function (doc) {
-                    const reportTitle = $('#report_title').val() || 'Job Report';
+                    // Log export activity 
+                    if (typeof exportLogger !== 'undefined') {
+                        $.post(exportLogger.ajax_url, {
+                            action: 'log_export_activity',
+                            export_type: 'PDF',
+                            report_type: getReportTitle(),
+                            date_range: getDateRangeText(),
+                            nonce: exportLogger.nonce
+                        });
+                    }
+
+                    const reportTitle = getReportTitle();
                     const selectedValue = $('.report_category_value').val();
                     const selectedText = $('.report_category_value option:selected').text().trim();
                     const fromDate = $('#start_date').val();
@@ -86,7 +115,7 @@ jQuery(document).ready(function($) {
                 text: 'Export to Excel',
                 title: '', 
                 filename: function () {
-                    const reportTitle = $('#report_title').val() || 'Job Report';
+                    const reportTitle = getReportTitle();
                     const fromDate = $('#start_date').val();
                     const toDate = $('#end_date').val();
                     const preset = $('#date_range_preset').find('option:selected').text();
@@ -108,7 +137,18 @@ jQuery(document).ready(function($) {
                     }
                 },
                 customize: function (xlsx) {
-                    const reportTitle = $('#report_title').val() || 'Job Report';
+                    // Log export activity FIRST
+                    if (typeof exportLogger !== 'undefined') {
+                        $.post(exportLogger.ajax_url, {
+                            action: 'log_export_activity',
+                            export_type: 'Excel',
+                            report_type: getReportTitle(),
+                            date_range: getDateRangeText(),
+                            nonce: exportLogger.nonce
+                        });
+                    }
+
+                    const reportTitle = getReportTitle();
                     const selectedValue = $('.report_category_value').val();
                     const selectedText = $('.report_category_value option:selected').text().trim();
                     const fromDate = $('#start_date').val();
@@ -174,25 +214,25 @@ jQuery(document).ready(function($) {
         }
     });
 
-    // Create Dropdown Filter if needed
+    
     var jobReportsFilter = $('<select class="form-control report_category_value"><option value="0">' + (typeof dropdownTitle !== 'undefined' ? dropdownTitle : 'All Categories') + '</option></select>')
         .on("change", function () {
             jobReportsTable.column(1).search($(this).val()).draw();
         });
 
-    // Populate filter if applicable
+    
     jobReportsTable.column(1).data().unique().sort().each(function (d) {
         jobReportsFilter.append('<option value="' + d + '">' + d + '</option>');
     });
 
-    // Add filter dropdown to toolbar
+    
     $(".toolbar").html(jobReportsFilter);
 
-    // Move default search box and length menu to their containers
+    
     $("#jobReportsTable_filter").appendTo($(".report_table_second .search-row"));
     $("#jobReportsTable_length").appendTo($(".report_table_second .report_table_length"));
 
-    // Modify search input with icon
+    
     let searchBox = $("#jobReportsTable_filter input");
     searchBox.addClass("form-control").wrap('<div class="search-wrapper"></div>');
     $(".search-wrapper").prepend('<i class="fa-solid fa-magnifying-glass"></i>');

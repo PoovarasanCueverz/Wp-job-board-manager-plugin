@@ -1,0 +1,221 @@
+.dash-statistics-box .dash-statistics-box-inr { 
+    box-shadow: #ccc 0 5px 16px;
+    padding: 18px 15px;
+}
+.dash-statistics-title h2 { 
+    color: #2271b1; 
+    font-weight: 700; 
+    font-size: 1.4rem; 
+}
+.dash-statistics-title { 
+    display: flex;
+    justify-content: space-between;
+}
+.dash-statistics-title h6 { 
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2271b1;
+}
+.dash-statistics-box table {
+    width: 100%;
+    font-weight: 500;
+}
+.dash-statistics-box table thead tr { 
+    background: #2271b1;
+    color: #000000;
+    letter-spacing: 0.7px;
+}
+.dash-statistics-box table tbody td {
+    border-bottom: 1px solid #ccc;
+}
+.dash-statistics-box table .btn { 
+    background: #2271b1;
+    color: #fff;
+    letter-spacing: 0.7px; 
+}
+.text-right { 
+    text-align: right; 
+}
+.dash-statistics-box { 
+    margin-bottom: 25px; 
+}
+.dash-bottom-btn { 
+    text-align: right;
+    margin-top: 1rem;
+}
+.dash-bottom-btn .btn { 
+    background: #3cd296;
+    color: #fff;
+    letter-spacing: 0.7px;
+    padding: 7px 25px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Activity Logs Table Container */
+table.activity-logs-table { 
+    box-shadow: #ccc 0 5px 16px; 
+    padding: 11px 20px; 
+    margin-top: 20px; 
+    border-bottom: 0!important;
+}
+
+/* Activity Logs Table Header Styling */
+#activity-logs-dashboard .activity-logs-table thead tr th::before {
+    content: none !important;
+}
+#activity-logs-dashboard .activity-logs-table thead tr th::after {
+    content: none !important;
+}
+#activity-logs-dashboard .activity-logs-table thead tr th {
+    white-space: nowrap;
+    background-color: white;
+    font-weight: 700;
+    padding: 15px 15px;
+    text-align: left;
+}
+#activity-logs-dashboard .activity-logs-table table tbody tr td {
+    white-space: nowrap;
+    text-align: left !important;
+}
+#activity-logs-dashboard  .dataTables_wrapper .dataTable tbody tr td {
+    text-align: left !important;
+}
+#activity-logs-dashboard table.activity-logs-table {
+    padding: 10px;
+}
+#activityLogsTable {
+    width: 100% !important;
+    overflow: hidden;
+}
+
+/* Search and Filter Controls */
+.activity-search-container {
+    margin: 20px 0;
+}
+.search-input-group {
+    display: flex;
+    max-width: 400px;
+    position: relative;
+}
+.search-input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px 0 0 4px;
+    font-size: 14px;
+}
+.search-btn {
+    background: #2070b0;
+    color: white;
+    border: 1px solid #2070b0;
+    padding: 10px 15px;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+.clear-search-btn {
+    background: #dc3232;
+    color: white;
+    border: 1px solid #dc3232;
+    padding: 10px 15px;
+    text-decoration: none;
+    margin-left: 5px;
+    border-radius: 4px;
+}
+
+/* Export Type Badges */
+.export-type-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.export-type-badge.pdf {
+    background: #ffebee;
+    color: #c62828;
+}
+.export-type-badge.excel {
+    background: #e8f5e8;
+    color: #2e7d32;
+}
+.report_table_top .export-btn .dt-buttons button{
+    padding: 10px 40px !important;
+}
+/* Table Styling */
+.activity-logs-table th,
+.activity-logs-table td {
+    padding: 12px 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+.activity-logs-table th {
+    background: #f9f9f9;
+    font-weight: 600;
+}
+.no-data {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+}
+
+/* Pagination */
+.activity-pagination {
+    text-align: center;
+    margin-top: 15px;
+}
+.activity-pagination .page-numbers {
+    display: inline-flex;
+    padding: 8px 12px;
+    margin: 0 2px;
+    text-decoration: none;
+    color: #0073aa;
+}
+.page-numbers li:last-child{
+    border: none !important;
+}
+.activity-logs-page  table.dataTable tbody tr:last-child td{
+    border-bottom: 0px !important;
+}
+.activity-pagination .page-numbers.current {
+    background: #0073aa;
+    color: white;
+    border-color: #0073aa;
+}
+
+/* Export buttons styling */
+.dt-buttons {
+    margin-bottom: 10px;
+}
+.dt-button {
+    background: #2070b0 !important;
+    color: white !important;
+    border: 1px solid #2070b0 !important;
+    padding: 8px 16px !important;
+    margin-right: 5px !important;
+    border-radius: 4px !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+}
+.dt-button:hover {
+    background: #005a87 !important;
+    border-color: #005a87 !important;
+}
+
+/* Update design for consistency */
+#activity-logs-dashboard a {
+    text-decoration: none !important;
+}
+#activity-logs-dashboard .dash-statistics-box .dash-statistics-box-inr table tbody td {
+    height: 60px;
+}
+#activity-logs-dashboard .dash-statistics-box .dash-statistics-box-inr table tbody tr td, 
+#activity-logs-dashboard .dash-statistics-box .dash-statistics-box-inr table th {
+    font-size: 14px !important;
+}
+.activity-logs-page .dash-statistics-box .dash-statistics-box-inr{
+    box-shadow: none !important;
+}
+
